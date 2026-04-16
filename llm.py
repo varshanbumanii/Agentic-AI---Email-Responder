@@ -1,36 +1,63 @@
-import ollama
-
+# llm.py
 
 def generate_response(category, email, tone):
 
     if category == "Query":
-        instruction = "Help the customer with their query clearly and politely."
-    elif category == "Complaint":
-        instruction = "Apologize sincerely and offer a clear resolution."
-    else:
-        instruction = "Handle this escalated issue with urgency and professionalism."
+        return f"""Hi there,
 
-    prompt = f"""
-You are a warm, friendly customer support assistant for a premium candle brand.
+Thank you for reaching out to us 💛
 
-Customer email:
+We’re happy to help with your query:
 "{email}"
 
-Customer tone: {tone}
+Our team will get back to you shortly with the right information.
 
-Instruction:
-{instruction}
-
-Write a natural, human-like email reply.
-Keep it warm, empathetic, and professional.
-Do NOT sound robotic.
+Warm regards,  
+Candle Care Team ✨
 """
 
-    response = ollama.chat(
-        model="mistral",
-        messages=[
-            {"role": "user", "content": prompt}
-        ]
-    )
+    elif category == "Complaint":
+        return f"""Hello,
 
-    return response["message"]["content"]
+We’re really sorry to hear about your experience.
+
+Regarding your concern:
+"{email}"
+
+This is not the experience we want for our customers, and we truly understand your frustration. Our team is actively working on resolving this as quickly as possible.
+
+Thank you for your patience 💛
+
+Sincerely,  
+Support Team
+"""
+
+    elif category == "Escalation":
+        return f"""Dear Customer,
+
+We sincerely apologize for the inconvenience caused.
+
+Your concern:
+"{email}"
+
+This has been escalated to our priority support team, and we are treating this with urgency to ensure a proper resolution.
+
+Thank you for bringing this to our attention.
+
+Warm regards,  
+Senior Support Team
+"""
+
+    else:
+        return f"""Hi,
+
+Thank you for reaching out.
+
+We have received your message:
+"{email}"
+
+Our team will review it and get back to you shortly.
+
+Best regards,  
+Support Team
+"""
