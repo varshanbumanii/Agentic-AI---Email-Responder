@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Support Dashboard</title>
+</head>
+<body>
+
+<h1>🔥 AI Email Dashboard</h1>
+
+<button onclick="loadLogs()">Load Logs</button>
+
+<pre id="output"></pre>
+
+<script>
+async function loadLogs() {
+    const res = await fetch("http://127.0.0.1:8000/logs");
+    const data = await res.json();
+    document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
